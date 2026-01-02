@@ -22,6 +22,16 @@ public class ChatController {
         return ResponseEntity.ok(ChatService.getCharacters());
     }
 
+    @GetMapping("/recommend")
+    public ResponseEntity<List<Character>> recommendCharacters(@RequestParam String vibe) {
+        return ResponseEntity.ok(ChatService.getCharactersByVibe(vibe));
+    }
+
+    @GetMapping("/vibes")
+    public ResponseEntity<List<String>> getVibes() {
+        return ResponseEntity.ok(ChatService.getVibes());
+    }
+
     @PostMapping("/chat")
     public ResponseEntity<Map<String, String>> chat(@RequestBody Map<String, String> request) {
         String characterId = request.get("characterId");

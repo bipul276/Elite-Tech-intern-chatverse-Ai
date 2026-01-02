@@ -13,12 +13,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.stream.Collectors;
 
 public class ChatService {
     private static final ObjectMapper mapper = new ObjectMapper();
     private static List<Character> characters = new ArrayList<>();
     private static final Map<String, Character> charMap = new HashMap<>();
-    private static Path chatsFile = Path.of("backend/data/chats.txt");
+    private static Path chatsFile = Path.of("chats.txt");
 
     public static void init() {
         try {
@@ -42,12 +43,19 @@ public class ChatService {
         return characters;
     }
 
-    public static String getCharactersJson() {
-        try {
-            return mapper.writeValueAsString(getCharacters());
-        } catch (Exception e) {
-            return "[]";
-        }
+    public static List<Character> getCharactersByVibe(String vibe) {
+        if (characters.isEmpty()) init();
+        return characters.stream()
+                .filter(c -> vibe.equalsIgnoreCase(c.getVibe()))
+                .collect(java.util.stream.Collectors.toList());
+    }
+
+    public static List<String> getVibes() {
+        if (characters.isEmpty()) init();
+        return characters.stream()
+                .map(Character::getVibe)
+                .distinct()
+                .collect(Collectors.toList());
     }
 
     public static String handleChat(String characterId, String message) {
@@ -55,7 +63,10 @@ public class ChatService {
         Character c = characterId != null ? charMap.get(characterId) : null;
         String name = c != null ? c.getName() : "AI";
         String personality = c != null ? c.getPersonality() : "";
-        String reply = String.format("%s: (%s) I heard \"%s\"", name, personality, message);
+        
+        // Simple AI-like response generation
+        String reply = generateReply(message, name, personality);
+        
         // append to chats file
         try {
             String ts = ZonedDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
@@ -65,5 +76,24 @@ public class ChatService {
             // ignore logging errors
         }
         return reply;
+    }
+
+    private static String generateReply(String message, String name, String personality) {
+        String lowerMessage = message.toLowerCase();
+        
+        if (lowerMessage.contains("hello") || lowerMessage.contains("hi")) {
+            return name + ": Hello! How are you feeling today?";
+        } else if (lowerMessage.contains("how are you")) {
+            return name + ": I'm doing well, thank you for asking. " + personality;
+        } else if (lowerMessage.contains("weather")) {
+            return name + ": I love talking about the weather! What's it like where you are?";
+        } else if (lowerMessage.contains("bye") || lowerMessage.contains("goodbye")) {
+            return name + ": Goodbye! It was nice chatting with you.";
+        } else if (lowerMessage.contains("thank")) {
+            return name + ": You're welcome! Happy to help.";
+        } else {
+            // Default response with personality
+            return String.format("%s: (%s) I heard \"%s\"", name, personality, message);
+        }
     }
 }

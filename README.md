@@ -1,53 +1,181 @@
-# ChatVerse AI
+# ChatVerse AI - Java Internship Project
 
-A fun chat app with season-themed AI characters. Frontend in HTML/CSS/JS, backend in Java Spring Boot.
+This project demonstrates four key Java programming tasks for the EliteTech Java Internship. It includes file handling, REST API client, multithreaded chat application, and an AI-based recommendation system.
+
+## Project Overview
+
+- **Language**: Java 11
+- **Build Tool**: Maven
+- **Structure**: Single Maven project with multiple packages
+- **Frontend**: Simple HTML/CSS/JS for the recommendation system
+
+## Internship Tasks Implemented
+
+### Task 1: File Handling Utility
+**Location**: `com.chatverse.filehandling.Main`
+- Reads text files
+- Writes to text files
+- Modifies file content
+- **Run**: `mvn exec:java -Dexec.mainClass="com.chatverse.filehandling.Main"`
+
+### Task 2: REST API Client
+**Location**: `com.chatverse.restclient.Main`
+- Calls public REST API (JSONPlaceholder)
+- Uses Java HttpClient
+- Parses JSON with Jackson
+- **Run**: `mvn exec:java -Dexec.mainClass="com.chatverse.restclient.Main"`
+
+### Task 3: Multithreaded Chat Application
+**Location**: `com.chatverse.chat.Main`
+- Socket-based chat server and client
+- Supports multiple clients
+- Threaded for concurrent connections
+- **Run**: `mvn exec:java -Dexec.mainClass="com.chatverse.chat.Main"` (choose server or client)
+
+### Task 4: AI-Based Recommendation System
+**Location**: `com.chatverse.recommendation.Main` (console) and Spring Boot web app
+- Recommends characters based on user vibe preferences
+- Uses Java collections and streams
+- Web interface available via Spring Boot
+- **Console Run**: `mvn exec:java -Dexec.mainClass="com.chatverse.recommendation.Main"`
+- **Web Run**: `mvn spring-boot:run` (then open frontend/index.html)
 
 ## Project Structure
 ```
 ChatVerse-AI/
-├── frontend/          # Web UI
+├── src/main/java/com/chatverse/
+│   ├── filehandling/Main.java
+│   ├── restclient/Main.java
+│   ├── chat/
+│   │   ├── Main.java
+│   │   ├── ChatServer.java
+│   │   └── ChatClient.java
+│   ├── recommendation/Main.java
+│   ├── Main.java (Spring Boot)
+│   ├── ChatController.java
+│   ├── ChatService.java
+│   └── Character.java
+├── src/main/resources/data/characters.json
+├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   ├── script.js
-│   ├── assets/icons/
-│   └── README.md
-├── backend/           # Java API
-│   ├── src/main/java/com/chatverse/
-│   │   ├── Main.java
-│   │   ├── ChatController.java
-│   │   ├── ChatService.java
-│   │   └── Character.java
-│   ├── data/
-│   │   ├── characters.json
-│   │   └── chats.txt
-│   ├── pom.xml
-│   └── README.md
-├── docs/              # Documentation
-└── README.md          # This file
+│   └── assets/icons/*.svg
+├── pom.xml
+└── README.md
 ```
 
-## Characters
-- **Sakura**: Cherry blossom theme, gentle and poetic.
-- **Sparky**: Thunder theme, energetic and witty.
-- **Frost**: Winter theme, cool and precise.
-- **Sol**: Summer theme, warm and encouraging.
-- **Harvest**: Autumn theme, grounded and nostalgic.
+## Prerequisites
 
-## Quick Start
-1. **Install JDK 11+ and Maven** (Eclipse Temurin JDK is recommended and compatible).
-2. **Backend**: Navigate to `backend` folder, run `mvn spring-boot:run` (starts on http://localhost:8080).
-3. **Frontend**: Open `index.html` directly in browser or serve via local server (e.g., `python -m http.server 3000` in frontend folder).
-4. Select a character, type messages, and chat — replies come from backend!
+- Java 11 or higher
+- Maven 3.6+
 
-## Deployment
-### Backend (Java Spring Boot)
-Deploy to a cloud platform that supports Java:
+## How to Run
 
-**Railway (Free tier available):**
-1. Sign up at railway.app
-2. Connect GitHub repo
-3. Set root directory to `backend`
-4. Deploy (Railway detects Maven and runs Spring Boot)
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd ChatVerse-AI
+   ```
+
+2. **Compile the project**
+   ```bash
+   mvn clean compile
+   ```
+
+3. **Run individual tasks**
+   - File Handling: `mvn exec:java -Dexec.mainClass="com.chatverse.filehandling.Main"`
+   - REST Client: `mvn exec:java -Dexec.mainClass="com.chatverse.restclient.Main"`
+   - Chat Application: `mvn exec:java -Dexec.mainClass="com.chatverse.chat.Main"`
+   - Recommendation (console): `mvn exec:java -Dexec.mainClass="com.chatverse.recommendation.Main"`
+
+4. **Run the web application (for recommendation system)**
+   ```bash
+   mvn spring-boot:run
+   ```
+   Then open `frontend/index.html` in your browser.
+
+## Characters Available
+
+- **Sakura**: Gentle, poetic, cherry blossom theme
+- **Sparky**: Energetic, witty, thunder theme
+- **Frost**: Cool, precise, winter theme
+- **Sol**: Warm, encouraging, summer theme
+- **Harvest**: Grounded, nostalgic, autumn theme
+- **Luna**: Melancholic, reflective, moon theme
+- **Blaze**: Fiery, passionate, fire theme
+
+## Available Vibes
+
+- chill
+- energetic
+- happy
+- mellow
+- sad
+- angry
+
+## Deployment to Cloud
+
+### Prerequisites
+- Git installed (download from https://git-scm.com/download/win)
+- GitHub account
+- Railway account (free tier available at railway.app)
+
+### Steps
+
+1. **Install Git** (if not already installed)
+   ```bash
+   # Download and install from https://git-scm.com/download/win
+   ```
+
+2. **Initialize Git Repository**
+   ```bash
+   cd ChatVerse-AI
+   git init
+   git add .
+   git commit -m "Initial commit for Java internship project"
+   ```
+
+3. **Create GitHub Repository**
+   - Go to https://github.com/new
+   - Create a new repository named `ChatVerse-AI`
+   - Do not initialize with README
+
+4. **Push to GitHub**
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/ChatVerse-AI.git
+   git push -u origin main
+   ```
+
+5. **Deploy to Railway**
+   - Sign up at https://railway.app
+   - Click "New Project" > "Deploy from GitHub repo"
+   - Connect your GitHub account and select `ChatVerse-AI`
+   - Set root directory to `/` (root)
+   - Railway will detect Maven and deploy the Spring Boot app
+   - Once deployed, get the public URL from Railway dashboard
+
+6. **Update Frontend API URL**
+   - In `frontend/script.js`, change `API_BASE` to your Railway URL
+   - For example: `const API_BASE = 'https://your-app-name.up.railway.app/api';`
+   - Commit and push the change
+
+7. **Deploy Frontend**
+   - For frontend, you can use Vercel or Netlify
+   - Upload the `frontend` folder to Vercel (vercel.com)
+   - Or use `vercel --prod` if Vercel CLI is installed
+
+Your backend will be accessible at the Railway URL, and frontend at Vercel/Netlify URL.
+
+## Internship Task Mapping
+
+This project fulfills all four required internship tasks:
+1. ✅ File Handling Utility
+2. ✅ REST API Client
+3. ✅ Multithreaded Chat Application
+4. ✅ AI-Based Recommendation System
+
+Each task is clearly separated in its own package and can be run independently.
 5. Get the deployed URL (e.g., `https://your-app.railway.app`)
 
 **Render (Free tier):**
