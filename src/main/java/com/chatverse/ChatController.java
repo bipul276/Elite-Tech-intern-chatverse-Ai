@@ -9,7 +9,6 @@ import javax.annotation.PostConstruct;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class ChatController {
 
     @PostConstruct

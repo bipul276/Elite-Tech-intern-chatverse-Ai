@@ -8,7 +8,7 @@ const chatBox = document.getElementById("chatBox");
 const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 
-const API_BASE = 'http://localhost:8080/api'; // Adjust if backend runs on different port
+const API_BASE = 'http://localhost:8081/api'; // Adjust if backend runs on different port
 
 let currentCharacters = [];
 
@@ -88,8 +88,10 @@ function populateCharacterSelect(characters) {
     option.textContent = char.name;
     characterSelect.appendChild(option);
   });
-  // Trigger change to set initial character
-  characterSelect.dispatchEvent(new Event('change'));
+  // Initialize character info without triggering a full change event
+  if (characters.length > 0) {
+    updateCharacterInfo(characters[0].id);
+  }
 }
 
 /* Theme change */
@@ -129,9 +131,10 @@ async function updateCharacterInfo(characterId) {
 }
 
 /* Send message */
-sendBtn.addEventListener("click", sendMessage);
-userInput.addEventListener("keypress", e => {
-  if (e.key === "Enter") sendMessage();
+const chatForm = document.getElementById("chatForm");
+chatForm.addEventListener("submit", e => {
+  e.preventDefault();
+  sendMessage();
 });
 
 function sendMessage() {
@@ -155,14 +158,14 @@ function sendMessage() {
       message: text
     })
   })
-  .then(response => response.json())
-  .then(data => {
-    addMessage(data.reply, "ai");
-  })
-  .catch(error => {
-    console.error('Error:', error);
-    addMessage("Sorry, I couldn't get a response. Please try again.", "ai");
-  });
+    .then(response => response.json())
+    .then(data => {
+      addMessage(data.reply, "ai");
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      addMessage("Sorry, I couldn't get a response. Please try again.", "ai");
+    });
 }
 
 function addMessage(text, type) {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <title>ChatVerse AI</title>
@@ -49,10 +50,10 @@
       </div>
     </div>
 
-    <div class="chat-input">
+    <form class="chat-input" id="chatForm" onsubmit="return false;">
       <input id="userInput" type="text" placeholder="Type your message..." />
-      <button id="sendBtn">Send</button>
-    </div>
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
   </main>
 
   <!-- Settings Modal -->
@@ -71,6 +72,7 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
+
 </html>

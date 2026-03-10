@@ -1,0 +1,10 @@
+# Compiled class files and Maven build output
+target/
+
+# Local IDE settings
+.vscode/
+
+# Logs and debug output
+*.log
+chats.txt
+build_error.txt

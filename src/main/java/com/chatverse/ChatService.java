@@ -19,7 +19,7 @@ public class ChatService {
     private static final ObjectMapper mapper = new ObjectMapper();
     private static List<Character> characters = new ArrayList<>();
     private static final Map<String, Character> charMap = new HashMap<>();
-    private static Path chatsFile = Path.of("chats.txt");
+    private static Path chatsFile = Path.of(System.getProperty("java.io.tmpdir"), "chatverse_chats.txt");
 
     public static void init() {
         try {
@@ -29,29 +29,34 @@ public class ChatService {
                 return;
             }
             String json = new String(resource.getInputStream().readAllBytes());
-            characters = mapper.readValue(json, new TypeReference<List<Character>>() {});
+            characters = mapper.readValue(json, new TypeReference<List<Character>>() {
+            });
             for (Character c : characters) {
                 charMap.put(c.getId(), c);
             }
         } catch (IOException e) {
+            e.printStackTrace();
             characters = new ArrayList<>();
         }
     }
 
     public static List<Character> getCharacters() {
-        if (characters.isEmpty()) init();
+        if (characters.isEmpty())
+            init();
         return characters;
     }
 
     public static List<Character> getCharactersByVibe(String vibe) {
-        if (characters.isEmpty()) init();
+        if (characters.isEmpty())
+            init();
         return characters.stream()
                 .filter(c -> vibe.equalsIgnoreCase(c.getVibe()))
                 .collect(java.util.stream.Collectors.toList());
     }
 
     public static List<String> getVibes() {
-        if (characters.isEmpty()) init();
+        if (characters.isEmpty())
+            init();
         return characters.stream()
                 .map(Character::getVibe)
                 .distinct()
@@ -59,14 +64,15 @@ public class ChatService {
     }
 
     public static String handleChat(String characterId, String message) {
-        if (message == null) message = "";
+        if (message == null)
+            message = "";
         Character c = characterId != null ? charMap.get(characterId) : null;
         String name = c != null ? c.getName() : "AI";
         String personality = c != null ? c.getPersonality() : "";
-        
+
         // Simple AI-like response generation
         String reply = generateReply(message, name, personality);
-        
+
         // append to chats file
         try {
             String ts = ZonedDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
@@ -80,7 +86,7 @@ public class ChatService {
 
     private static String generateReply(String message, String name, String personality) {
         String lowerMessage = message.toLowerCase();
-        
+
         if (lowerMessage.contains("hello") || lowerMessage.contains("hi")) {
             return name + ": Hello! How are you feeling today?";
         } else if (lowerMessage.contains("how are you")) {
